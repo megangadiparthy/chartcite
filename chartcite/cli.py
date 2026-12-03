@@ -127,6 +127,105 @@ def cmd_demo(a) -> int:
     return 0
 
 
+def _grader_fn(a):
+    from .grader import api_complete
+    if getattr(a, "dry_run", False):
+        return lambda prompt: '{"sentences": [], "not_mentioned": []}'   # every verdict comes back empty
+    return api_complete(a.provider, a.model)
+
+
+def cmd_grade(a) -> int:
+    from .grader import Cache, combine, grade
+    facts = _facts(a.bundle)
+    text = Path(a.summary).read_text(encoding="utf-8")
+    llm = grade(text, facts, _grader_fn(a), a.model, Cache(a.cache) if a.cache else None)
+    if llm.error:
+        print(f"Grader response could not be parsed: {llm.error}", file=sys.stderr)
+        return 1
+    rep = combine(verify(text, facts), llm)
+    _print_report(rep)
+    if llm.not_mentioned:
+        print(f"LLM grader says not mentioned: {', '.join(llm.not_mentioned)}")
+    if a.html:
+        Path(a.html).write_text(render(rep, facts, title="ChartCite: rules + LLM grader", subtitle=Path(a.summary).name),
+                                encoding="utf-8")
+        print(f"Report: {a.html}")
+    return 0 if not rep.flagged else 2
+
+
+def cmd_grade_eval(a) -> int:
+    from .grader import Cache, api_complete
+    from .grader_eval import build_trials, patient_facts, review_set, run_trials, score
+    from .grader import build_prompt as grader_prompt
+    from .verify import split_sentences
+
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    trials = build_trials(a.patients)
+    chars = sum(len(grader_prompt(split_sentences(t.summary), patient_facts(t.patient))) for t in trials)
+    calls = len(trials) + 2 * a.review
+    print(f"{len(trials)} labelled summaries ({a.patients} held-out patients) + {a.review} LLM-written summaries: "
+          f"about {calls} calls and {chars // 4 + a.review * 1500:,} input tokens to {a.model}.")
+    if a.dry_run:
+        print("Dry run: no API calls; every verdict comes back empty, nothing is written to results/.")
+    grader = _grader_fn(a)
+    cache = None if a.dry_run else Cache(out / "grader_cache.jsonl")
+    if cache is not None:
+        print(f"{len(cache)} responses already cached (they are reused, not re-bought).")
+    results = run_trials(trials, grader, a.model, cache, workers=a.workers, progress=print)
+    s = score(results)
+    s["model"] = a.model
+    s["patients"] = a.patients
+    if a.review:
+        writer_model = a.writer_model or a.model
+        writer = (lambda p: "Placeholder. [F1]") if a.dry_run else api_complete(a.provider, writer_model, max_tokens=900)
+        rs = review_set(a.review, writer, writer_model, grader, a.model, cache)
+        s["llm_written"] = {
+            "summaries": len(rs),
+            "sentences": sum(len(x["sentences"]) for x in rs),
+            "rules_flagged": sum(not y["rules_ok"] for x in rs for y in x["sentences"]),
+            "llm_flagged": sum(y["llm_supported"] is False for x in rs for y in x["sentences"]),
+            "both_flagged": sum((not y["rules_ok"]) and y["llm_supported"] is False for x in rs for y in x["sentences"]),
+        }
+        if not a.dry_run:
+            (out / "review_set.json").write_text(json.dumps(rs, indent=2), encoding="utf-8")
+    if not a.dry_run:
+        name = "grader_eval_" + "".join(ch if ch.isalnum() or ch in "-." else "_" for ch in a.model) + ".json"
+        (out / name).write_text(json.dumps(s, indent=2, default=str), encoding="utf-8")
+        print(f"Wrote {out / name}")
+    _print_grader_table(s)
+    return 0
+
+
+def _print_grader_table(s: dict) -> None:
+    print(f"\n{'Planted error':45} {'n':>4} {'rules':>6} {'LLM':>6} {'either':>7}")
+    for r in s["table"]:
+        print(f"{r['error'][:45]:45} {r['trials']:>4} {r['rules']:>6.0%} {r['llm']:>6.0%} {r['either']:>7.0%}")
+    c, sl = s["clean"], s["sentence_level"]
+    print(f"\nCorrect summaries: {c.get('summaries', 0)} ({c.get('sentences', 0)} sentences). False flags: "
+          f"rules {c.get('rules_false_flags', 0)}, LLM {c.get('llm_false_flags', 0)}. "
+          f"Unanswered sentences: {c.get('unanswered', 0)}; unparseable responses: {c.get('parse_errors', 0)}.")
+    for k in ("rules", "llm", "either"):
+        m = sl[k]
+        print(f"  {k:6} precision {m['precision']}, recall {m['recall']}, false-alarm rate {m['false_alarm_rate']}")
+    print(f"  agreement between rules and LLM (Cohen's kappa): {sl['kappa_rules_vs_llm']}")
+    if "llm_written" in s:
+        w = s["llm_written"]
+        print(f"\nLLM-written summaries: {w['summaries']} ({w['sentences']} sentences); flagged by rules "
+              f"{w['rules_flagged']}, by the LLM grader {w['llm_flagged']}, by both {w['both_flagged']}.")
+
+
+def cmd_agreement(a) -> int:
+    from .grader_eval import agreement
+    review = json.loads(Path(a.review_set).read_text(encoding="utf-8"))
+    labels = json.loads(Path(a.labels).read_text(encoding="utf-8"))
+    res = agreement(review, labels)
+    print(json.dumps(res, indent=2))
+    if a.out:
+        Path(a.out).write_text(json.dumps(res, indent=2), encoding="utf-8")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="chartcite", description="Clinical summaries where every sentence cites the record.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -159,6 +258,29 @@ def main(argv=None) -> int:
     s = sub.add_parser("demo", help="build the example files")
     s.add_argument("--out", default="examples")
     s.set_defaults(fn=cmd_demo)
+    s = sub.add_parser("grade", help="check a summary with the rules AND an LLM grader (your API key)")
+    s.add_argument("bundle")
+    s.add_argument("summary")
+    s.add_argument("--provider", choices=["anthropic", "gemini"], default="anthropic")
+    s.add_argument("--model", required=True)
+    s.add_argument("--html")
+    s.add_argument("--cache", help="JSONL file to cache grader responses in")
+    s.set_defaults(fn=cmd_grade)
+    s = sub.add_parser("grade-eval", help="measure the LLM grader and the rules on labelled summaries")
+    s.add_argument("--provider", choices=["anthropic", "gemini"], default="anthropic")
+    s.add_argument("--model", required=True, help="grader model")
+    s.add_argument("--writer-model", help="model that writes the summaries for human review (default: --model)")
+    s.add_argument("--patients", type=int, default=25)
+    s.add_argument("--review", type=int, default=10, help="LLM-written summaries to export for a clinician")
+    s.add_argument("--workers", type=int, default=6)
+    s.add_argument("--out", default="results")
+    s.add_argument("--dry-run", action="store_true", help="exercise the pipeline without calling the API")
+    s.set_defaults(fn=cmd_grade_eval)
+    s = sub.add_parser("agreement", help="score both checkers against a clinician's labels")
+    s.add_argument("review_set")
+    s.add_argument("labels")
+    s.add_argument("--out")
+    s.set_defaults(fn=cmd_agreement)
     a = p.parse_args(argv)
     if a.cmd == "summarize" and a.llm and not a.model:
         p.error("--llm needs --model")
