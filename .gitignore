@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 results/evaluate_stdout.txt
 results/*.txt
+.venv/
