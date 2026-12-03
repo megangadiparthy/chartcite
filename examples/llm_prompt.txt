@@ -1,0 +1,103 @@
+You are writing a short clinical summary for a clinician who is about to see this patient.
+
+Use ONLY the facts below. Each fact has an ID in brackets.
+
+Rules:
+1. Write 6 to 10 sentences of plain prose, under 180 words. No headings or bullet points.
+2. End EVERY sentence with the IDs of the facts that support it, like this: "... on atorvastatin [F7][T2]."
+3. Every number, date, drug and diagnosis you mention must appear in the facts you cite.
+4. Write dates as "Sep 2025" or "Sep 12, 2025".
+5. Do not add interpretation, advice or anything not in the facts.
+
+Facts:
+[F1] Patient Kenji Szabo, male, born 1974-06-06 (age 52 on 2026-10-01)
+[F2] Condition: Hyperlipidemia (SNOMED 55822004), active, onset 2019-03-09
+[F3] Condition: Type 2 diabetes mellitus (SNOMED 44054006), active, onset 2019-08-06
+[F4] Condition: Essential hypertension (SNOMED 59621000), active, onset 2022-09-13
+[F5] Condition: Chronic kidney disease stage 3 (SNOMED 433144002), active, onset 2026-03-25
+[F6] Allergy: Latex allergy, reaction: contact dermatitis, recorded 2019-12-17
+[F7] Medication: 24 HR metformin hydrochloride 500 MG Extended Release Oral Tablet (RxNorm 860975), 500 mg once daily, active, started 2019-08-06
+[F8] Medication: lisinopril 10 MG Oral Tablet (RxNorm 314076), 10 mg once daily, stopped, started 2022-09-13, stopped 2024-11-22 (dry cough)
+[F9] Medication: atorvastatin 80 MG Oral Tablet (RxNorm 259255), 80 mg once daily, active, started 2024-04-22
+[F10] Medication: amlodipine 5 MG Oral Tablet (RxNorm 197361), 5 mg once daily, active, started 2024-11-22
+[F11] Medication: empagliflozin 10 mg oral tablet, 10 mg once daily, active, started 2026-04-24
+[F12] 8 office visits from 2024-04-22 to 2026-07-02
+[F13] Blood pressure 145/98 mmHg on 2024-04-22
+[F14] weight 109.0 kg on 2024-04-22
+[F15] BMI 37.8 kg/m2 on 2024-04-22
+[F16] HbA1c 9.8 % on 2024-04-22
+[F17] fasting glucose 172 mg/dL on 2024-04-22
+[F18] creatinine 1.09 mg/dL on 2024-04-22
+[F19] eGFR 87 mL/min/1.73m2 on 2024-04-22
+[F20] LDL 152 mg/dL on 2024-04-22
+[F21] HDL 53 mg/dL on 2024-04-22
+[F22] triglycerides 174 mg/dL on 2024-04-22
+[F23] total cholesterol 240 mg/dL on 2024-04-22
+[F24] Blood pressure 146/92 mmHg on 2024-08-13
+[F25] weight 106.1 kg on 2024-08-13
+[F26] BMI 36.8 kg/m2 on 2024-08-13
+[F27] HbA1c 9.6 % on 2024-08-13
+[F28] fasting glucose 167 mg/dL on 2024-08-13
+[F29] Blood pressure 132/90 mmHg on 2024-11-22
+[F30] weight 106.2 kg on 2024-11-22
+[F31] BMI 36.9 kg/m2 on 2024-11-22
+[F32] HbA1c 9.1 % on 2024-11-22
+[F33] fasting glucose 169 mg/dL on 2024-11-22
+[F34] creatinine 1.33 mg/dL on 2024-11-22
+[F35] eGFR 66 mL/min/1.73m2 on 2024-11-22
+[F36] Blood pressure 137/90 mmHg on 2025-03-01
+[F37] weight 107.6 kg on 2025-03-01
+[F38] BMI 37.3 kg/m2 on 2025-03-01
+[F39] HbA1c 9.3 % on 2025-03-01
+[F40] fasting glucose 180 mg/dL on 2025-03-01
+[F41] LDL 123 mg/dL on 2025-03-01
+[F42] HDL 52 mg/dL on 2025-03-01
+[F43] triglycerides 139 mg/dL on 2025-03-01
+[F44] total cholesterol 202 mg/dL on 2025-03-01
+[F45] Blood pressure 128/83 mmHg on 2025-07-21
+[F46] weight 106.1 kg on 2025-07-21
+[F47] BMI 36.8 kg/m2 on 2025-07-21
+[F48] HbA1c 9.0 % on 2025-07-21
+[F49] fasting glucose 177 mg/dL on 2025-07-21
+[F50] creatinine 1.43 mg/dL on 2025-07-21
+[F51] eGFR 60 mL/min/1.73m2 on 2025-07-21
+[F52] Blood pressure 134/86 mmHg on 2025-12-04
+[F53] weight 104.8 kg on 2025-12-04
+[F54] BMI 36.4 kg/m2 on 2025-12-04
+[F55] HbA1c 9.0 % on 2025-12-04
+[F56] fasting glucose 161 mg/dL on 2025-12-04
+[F57] Blood pressure 133/84 mmHg on 2026-03-25
+[F58] weight 106.2 kg on 2026-03-25
+[F59] BMI 36.9 kg/m2 on 2026-03-25
+[F60] HbA1c 8.8 % on 2026-03-25
+[F61] fasting glucose 164 mg/dL on 2026-03-25
+[F62] creatinine 1.57 mg/dL on 2026-03-25
+[F63] eGFR 56 mL/min/1.73m2 on 2026-03-25
+[F64] LDL 97 mg/dL on 2026-03-25
+[F65] HDL 39 mg/dL on 2026-03-25
+[F66] triglycerides 112 mg/dL on 2026-03-25
+[F67] total cholesterol 158 mg/dL on 2026-03-25
+[F68] Blood pressure 126/77 mmHg on 2026-07-02
+[F69] weight 107.4 kg on 2026-07-02
+[F70] BMI 37.3 kg/m2 on 2026-07-02
+[F71] HbA1c 8.4 % on 2026-07-02
+[F72] fasting glucose 174 mg/dL on 2026-07-02
+[F73] creatinine 1.57 mg/dL on 2026-07-02
+[F74] eGFR 56 mL/min/1.73m2 on 2026-07-02
+[F75] LDL 84 mg/dL on 2026-07-02
+[F76] HDL 39 mg/dL on 2026-07-02
+[F77] triglycerides 154 mg/dL on 2026-07-02
+[F78] total cholesterol 154 mg/dL on 2026-07-02
+[T1] blood pressure trend: 145/98 on 2024-04-22 to 126/77 on 2026-07-02 (down, 8 results)
+[T2] weight trend: 109.0 on 2024-04-22 to 107.4 on 2026-07-02 (down, 8 results)
+[T3] BMI trend: 37.8 on 2024-04-22 to 37.3 on 2026-07-02 (down, 8 results)
+[T4] HbA1c trend: 9.8 on 2024-04-22 to 8.4 on 2026-07-02 (down, 8 results)
+[T5] fasting glucose trend: 172 on 2024-04-22 to 174 on 2026-07-02 (flat, 8 results)
+[T6] creatinine trend: 1.09 on 2024-04-22 to 1.57 on 2026-07-02 (up, 5 results)
+[T7] eGFR trend: 87 on 2024-04-22 to 56 on 2026-07-02 (down, 5 results)
+[T8] LDL trend: 152 on 2024-04-22 to 84 on 2026-07-02 (down, 4 results)
+[T9] HDL trend: 53 on 2024-04-22 to 39 on 2026-07-02 (down, 4 results)
+[T10] triglycerides trend: 174 on 2024-04-22 to 154 on 2026-07-02 (down, 4 results)
+[T11] total cholesterol trend: 240 on 2024-04-22 to 154 on 2026-07-02 (down, 4 results)
+
+Summary:

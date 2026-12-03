@@ -1,0 +1,485 @@
+{
+  "table": [
+    {
+      "error": "Changed number",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 0.997,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Shifted date",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 0.997,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Swapped drug",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Swapped diagnosis",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Flipped trend",
+      "designed_for": true,
+      "trials": 291,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Flipped medication status",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Changed unit",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Values swapped within a sentence",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Dates swapped within a sentence",
+      "designed_for": true,
+      "trials": 246,
+      "caught": 0.976,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Citation removed",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Wrong fact cited",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 0.93,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Invented diagnosis sentence",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Wrong patient name",
+      "designed_for": true,
+      "trials": 300,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Dropped allergy/medication sentence",
+      "designed_for": true,
+      "trials": 288,
+      "caught": 1.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Unsupported judgement",
+      "designed_for": false,
+      "trials": 300,
+      "caught": 0.0,
+      "other_sentences_flagged": 0.0
+    },
+    {
+      "error": "Wrong reason for stopping a drug",
+      "designed_for": false,
+      "trials": 93,
+      "caught": 0.0,
+      "other_sentences_flagged": 0.0
+    }
+  ],
+  "clean": {
+    "summaries": 300,
+    "sentences": 2637,
+    "false_flags": 0,
+    "false_missing": 0,
+    "false_flag_rate": 0.0
+  },
+  "examples": {
+    "Changed number": [
+      {
+        "sentence": "Most recent blood pressure was 127/73 mmHg on Jun 8, 2026 [F51].",
+        "caught": true,
+        "issues": [
+          "73 is not in the cited facts.",
+          "127/73 does not match a cited blood pressure reading."
+        ]
+      },
+      {
+        "sentence": "He is currently taking metformin ER 571 mg and amlodipine 5 mg [F4][F6].",
+        "caught": true,
+        "issues": [
+          "571 is not in the cited facts."
+        ]
+      }
+    ],
+    "Shifted date": [
+      {
+        "sentence": "Most recent blood pressure was 127/88 mmHg on Apr 8, 2025 [F51].",
+        "caught": true,
+        "issues": [
+          "Date 'Apr 8, 2025' is not in the cited facts.",
+          "88 is a real result, but not the one from that date."
+        ]
+      },
+      {
+        "sentence": "Lisinopril was discontinued in Jun 2024 because of dry cough, and amlodipine was started [F5][F6].",
+        "caught": true,
+        "issues": [
+          "Date 'Jun 2024' is not in the cited facts."
+        ]
+      }
+    ],
+    "Swapped drug": [
+      {
+        "sentence": "Lisinopril was discontinued in October 2024 because of dry cough, and losartan was started [F5][F6].",
+        "caught": true,
+        "issues": [
+          "'losartan' is not in the cited facts."
+        ]
+      },
+      {
+        "sentence": "He is currently taking glipizide 500 mg and amlodipine 5 mg [F4][F6].",
+        "caught": true,
+        "issues": [
+          "'glipizide' is not in the cited facts.",
+          "500 is in the cited facts but not for the item it is written next to."
+        ]
+      }
+    ],
+    "Swapped diagnosis": [
+      {
+        "sentence": "Atrial fibrillation was diagnosed in October 2018 [F2].",
+        "caught": true,
+        "issues": [
+          "'atrial fibrillation' is not in the cited facts.",
+          "Date 'October 2018' is in the cited facts but belongs to a different item."
+        ]
+      },
+      {
+        "sentence": "Hugo Szabo is a 73-year-old man with COPD and hypertension [F1][F2][F3].",
+        "caught": true,
+        "issues": [
+          "'copd' is not in the cited facts."
+        ]
+      }
+    ],
+    "Flipped trend": [
+      {
+        "sentence": "HbA1c went up from 8.6% (Apr 2024) to 6.5% (June 2026) [T4].",
+        "caught": true,
+        "issues": [
+          "Says HbA1c went up; the cited results went down.",
+          "Says HbA1c went up, but 8.6 \u2192 6.5 goes the other way."
+        ]
+      },
+      {
+        "sentence": "HbA1c rose from 8.6% (Apr 2024) to 6.5% (June 2026) [T4].",
+        "caught": true,
+        "issues": [
+          "Says HbA1c went up; the cited results went down.",
+          "Says HbA1c went up, but 8.6 \u2192 6.5 goes the other way."
+        ]
+      }
+    ],
+    "Flipped medication status": [
+      {
+        "sentence": "Lisinopril was started in October 2024 because of dry cough, and amlodipine was started [F5][F6].",
+        "caught": true,
+        "issues": [
+          "Says 'lisinopril 10 MG Oral Tablet' was started on a date that is not its start date."
+        ]
+      },
+      {
+        "sentence": "Medications that were stopped include metformin ER 500 mg and amlodipine 5 mg [F4][F6].",
+        "caught": true,
+        "issues": [
+          "Says a medication was stopped, but the record shows it as active."
+        ]
+      }
+    ],
+    "Changed unit": [
+      {
+        "sentence": "Weight is 67.8 lb (BMI 27.5) as of June 8, 2026 [F52][F53].",
+        "caught": true,
+        "issues": [
+          "Unit 'lb' does not match the cited facts."
+        ]
+      },
+      {
+        "sentence": "Latest blood pressure was 127/88 kg on 2026-06-08 [F51].",
+        "caught": true,
+        "issues": [
+          "Unit 'kg' does not match the cited facts."
+        ]
+      }
+    ],
+    "Values swapped within a sentence": [
+      {
+        "sentence": "Weight is 27.5 kg (BMI 67.8) as of June 8, 2026 [F52][F53].",
+        "caught": true,
+        "issues": [
+          "27.5 is in the cited facts but not for the item it is written next to.",
+          "67.8 is in the cited facts but not for the item it is written next to."
+        ]
+      },
+      {
+        "sentence": "HbA1c fell from 6.5% (Apr 2024) to 8.6% (June 2026) [T4].",
+        "caught": true,
+        "issues": [
+          "6.5 is a real result, but not the one from that date.",
+          "8.6 is a real result, but not the one from that date.",
+          "Says HbA1c went down, but 6.5 \u2192 8.6 goes the other way."
+        ]
+      }
+    ],
+    "Dates swapped within a sentence": [
+      {
+        "sentence": "HbA1c came down from 8.6% (June 2026) to 6.5% (Apr 2024) [T4].",
+        "caught": true,
+        "issues": [
+          "8.6 is a real result, but not the one from that date.",
+          "6.5 is a real result, but not the one from that date."
+        ]
+      },
+      {
+        "sentence": "HbA1c fell from 8.6% (June 2026) to 6.5% (Apr 2024) [T4].",
+        "caught": true,
+        "issues": [
+          "8.6 is a real result, but not the one from that date.",
+          "6.5 is a real result, but not the one from that date."
+        ]
+      }
+    ],
+    "Citation removed": [
+      {
+        "sentence": "Latest creatinine was 1.12 mg/dL with an eGFR of 78 mL/min/1.73m2 (2026-06-08).",
+        "caught": true,
+        "issues": [
+          "No citation for this sentence.",
+          "'creatinine' is not in the cited facts.",
+          "'egfr' is not in the cited facts.",
+          "Date '2026-06-08' is not in the cited facts.",
+          "Unit 'mg/dL' does not match the cited facts.",
+          "Unit 'mL/min/1.73m2' does not match the cited facts.",
+          "1.12 is not in the cited facts.",
+          "78 is not in the cited facts."
+        ]
+      },
+      {
+        "sentence": "He is currently taking metformin ER 500 mg and amlodipine 5 mg.",
+        "caught": true,
+        "issues": [
+          "No citation for this sentence.",
+          "'metformin er' is not in the cited facts.",
+          "'amlodipine' is not in the cited facts.",
+          "Unit 'mg' does not match the cited facts.",
+          "Unit 'mg' does not match the cited facts.",
+          "500 is not in the cited facts.",
+          "5 is not in the cited facts."
+        ]
+      }
+    ],
+    "Wrong fact cited": [
+      {
+        "sentence": "Latest creatinine was 1.12 mg/dL with an eGFR of 78 mL/min/1.73m2 (2026-06-08) [F3].",
+        "caught": true,
+        "issues": [
+          "'creatinine' is not in the cited facts.",
+          "'egfr' is not in the cited facts.",
+          "Date '2026-06-08' is not in the cited facts.",
+          "Unit 'mg/dL' does not match the cited facts.",
+          "Unit 'mL/min/1.73m2' does not match the cited facts.",
+          "1.12 is not in the cited facts.",
+          "78 is not in the cited facts."
+        ]
+      },
+      {
+        "sentence": "He is currently taking metformin ER 500 mg and amlodipine 5 mg [F42].",
+        "caught": true,
+        "issues": [
+          "'metformin er' is not in the cited facts.",
+          "'amlodipine' is not in the cited facts.",
+          "Unit 'mg' does not match the cited facts.",
+          "Unit 'mg' does not match the cited facts.",
+          "500 is not in the cited facts.",
+          "5 is not in the cited facts."
+        ]
+      }
+    ],
+    "Invented diagnosis sentence": [
+      {
+        "sentence": "He also has a history of coronary artery disease [F3].",
+        "caught": true,
+        "issues": [
+          "'coronary artery disease' is not in the cited facts."
+        ]
+      },
+      {
+        "sentence": "He also has a history of hypothyroidism [F2].",
+        "caught": true,
+        "issues": [
+          "'hypothyroidism' is not in the cited facts."
+        ]
+      }
+    ],
+    "Wrong patient name": [
+      {
+        "sentence": "Marcus Szabo is a 73-year-old male patient with type 2 diabetes and hypertension [F1][F2][F3].",
+        "caught": true,
+        "issues": [
+          "'Marcus Szabo' is not the patient's name in the record."
+        ]
+      },
+      {
+        "sentence": "Dana Szabo is a 73-year-old man with type 2 diabetes and hypertension [F1][F2][F3].",
+        "caught": true,
+        "issues": [
+          "'Dana Szabo' is not the patient's name in the record."
+        ]
+      }
+    ],
+    "Dropped allergy/medication sentence": [],
+    "Unsupported judgement": [
+      {
+        "sentence": "The current regimen is clearly working [T1].",
+        "caught": false,
+        "issues": []
+      },
+      {
+        "sentence": "Overall control is excellent [T1].",
+        "caught": false,
+        "issues": []
+      }
+    ],
+    "Wrong reason for stopping a drug": [
+      {
+        "sentence": "Lisinopril was discontinued in October 2024 because of dizziness, and amlodipine was started [F5][F6].",
+        "caught": false,
+        "issues": []
+      },
+      {
+        "sentence": "Lisinopril was discontinued in Oct 2024 because of dizziness, and amlodipine was started [F5][F6].",
+        "caught": false,
+        "issues": []
+      }
+    ]
+  },
+  "freeform_table": [
+    {
+      "error": "Changed number",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Shifted date",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Swapped drug",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Swapped diagnosis",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Flipped trend",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Flipped medication status",
+      "designed_for": true,
+      "trials": 20,
+      "caught": 1.0
+    },
+    {
+      "error": "Changed unit",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Values swapped within a sentence",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 0.933
+    },
+    {
+      "error": "Dates swapped within a sentence",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 0.667
+    },
+    {
+      "error": "Citation removed",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Wrong fact cited",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 0.933
+    },
+    {
+      "error": "Invented diagnosis sentence",
+      "designed_for": true,
+      "trials": 30,
+      "caught": 1.0
+    },
+    {
+      "error": "Wrong patient name",
+      "designed_for": true,
+      "trials": 20,
+      "caught": 1.0
+    },
+    {
+      "error": "Unsupported judgement",
+      "designed_for": false,
+      "trials": 30,
+      "caught": 0.0
+    },
+    {
+      "error": "Wrong reason for stopping a drug",
+      "designed_for": false,
+      "trials": 10,
+      "caught": 0.0
+    }
+  ]
+}
